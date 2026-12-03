@@ -6,3 +6,6 @@ build/
 out/tmp/
 out/parts/
 .DS_Store
+
+# 生成音声（scripts/gen_audio.py で再生成できる）
+public/audio/

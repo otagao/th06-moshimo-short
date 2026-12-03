@@ -32,6 +32,7 @@ out/                      … 成果物（ai_part.mp4, full_preview.mp4, handoff
 ```
 
 ## 3. レンダリング手順
+- **音声は先に生成**: `python3 scripts/gen_audio.py`（`public/audio/` は生成物なので git 管理外。`out/stems/` と `out/handoff/transition_se.wav` も同時に更新される）。SEのタイミングは `src/data/audio_cues.json` が唯一の正。ミックスは −14 LUFS / −1.5 dBTP 以下に自動調整。
 - GPUなし。**必ず `--gl=swangle`**（remotion.config.ts でも設定済み）。ブラウザは `--browser-executable=$CHROME_PATH`。
 - `@react-three/postprocessing` は ThreeCanvas と組み合わせると透明フレームになるため**使わない**。ビネット・グレイン・グロー等は DOM/CSS オーバーレイで表現する。
 - 霧は `fogExp2`・半透明の板・ノイズテクスチャ等の軽い手法で。ボリュームレンダリング禁止。
@@ -41,12 +42,16 @@ out/                      … 成果物（ai_part.mp4, full_preview.mp4, handoff
 - 動画: `npx remotion render src/index.ts <CompId> out/xxx.mp4 --gl=swangle --browser-executable=$CHROME_PATH`
 - 最終書き出し：H.264 / yuv420p / AAC、ラウドネス −14 LUFS 前後。mp4 は合計 50MB 程度に収める（GitHub 100MB/ファイル制限）。
 
-## 4. レイアウト
+## 4. つなぎ目（決定：案3 画面引き型）
+- S15末尾〜S16で3D映像が縮み、部屋に置かれたモニターの画面に収まって止まる。
+- 画面の枠（位置・サイズ）は `src/data/handoff.json` で定義し、人力パートのプレイ映像はそこから始める。
+
+## 5. レイアウト
 - セーフゾーン（YouTube Shorts 基準）：上 290px・下 670px・左 50px・右 190px を避ける。TikTok 考慮時は左右 120px。
 - 重要な文字・要素はセーフゾーン内。デバッグ用オーバーレイで確認する。
 - 各シーン作成後に代表フレームを still 出力し、目視で崩れ・豆腐・はみ出しを確認してから次へ。
 
-## 5. 進め方
+## 6. 進め方
 - フェーズごとに報告し、フェーズ1（台本・絵コンテ）とフェーズ4（仮組み）の後は人間の確認を待つ。
 - 制約に触れそうな判断は勝手に進めず確認する。
 - 作業ブランチ `claude/practical-hypatia-zt0apj` にこまめにコミット＆プッシュ（日本語メッセージ可）。
