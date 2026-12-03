@@ -1,0 +1,278 @@
+{
+  "meta": {
+    "title": "もしも幻想郷が紅い霧に覆われたら？",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "ai_part_frames": 1500,
+    "placeholder_frames": 450,
+    "notes": [
+      "ナレーションなし。説明はすべてテロップ。",
+      "テロップ中の [ ] で囲んだ語は強調色（黄）、{ } で囲んだ語は警告色（紅）。",
+      "画面右上に常時『SIMULATION / 数値はすべて推定』のHUDタグを出す（捏造データを原作の事実と誤認させないため）。",
+      "mobs は『余裕があれば後でキャラクターに置き換えられる人物』の配置枠。現状はのっぺりした人型シルエットで置く。"
+    ]
+  },
+  "global_hud": {
+    "tag": "SIMULATION",
+    "subtag": "数値はすべて推定",
+    "position": "右上（セーフゾーン内）"
+  },
+  "scenes": [
+    {
+      "id": "S01_hook",
+      "block": "フック",
+      "start_s": 0.0,
+      "duration_s": 2.5,
+      "telop": ["もしも[幻想郷]が", "{紅い霧}に覆われたら？"],
+      "telop_style": "title",
+      "visual": "夏の緑豊かな山あいの里を高空から俯瞰。画面奥から紅い霧の壁が押し寄せ、手前の森と田畑が次々に飲み込まれる。",
+      "camera": "高空からゆっくり前進＋わずかに下降。霧が画面下端まで達した瞬間に軽いカメラシェイク。",
+      "se": ["riser_short", "impact_boom"],
+      "bgm": "drone_in（0.0sから即フェードイン、無音スタートにしない）",
+      "mobs": []
+    },
+    {
+      "id": "S02_map",
+      "block": "前提説明",
+      "start_s": 2.5,
+      "duration_s": 3.0,
+      "telop": ["舞台は[幻想郷]"],
+      "telop_style": "caption",
+      "visual": "ローポリの幻想郷3Dマップ（ジオラマ風、斜め見下ろし）。山・湖・森・神社・人里・洋館に順にピンが立ち、地名ラベルがポップする。",
+      "camera": "マップ全体をゆっくり回り込み（約15度）。",
+      "hud": {
+        "type": "stats_panel",
+        "items": [
+          {"label": "季節", "value": "夏"},
+          {"label": "平均気温", "value": "28.4℃"},
+          {"label": "日照時間", "value": "7.2 h/日"},
+          {"label": "湿度", "value": "71%"}
+        ]
+      },
+      "map_labels": ["博麗神社", "妖怪の山", "魔法の森", "霧の湖", "紅魔館", "人里"],
+      "se": ["ui_pop x6", "ui_beep"],
+      "mobs": []
+    },
+    {
+      "id": "S03_origin",
+      "block": "前提説明",
+      "start_s": 5.5,
+      "duration_s": 3.0,
+      "telop": ["ある夏、湖の近くの[洋館]から", "{紅い霧}が出はじめた"],
+      "telop_style": "caption",
+      "visual": "紅魔館（オリジナル造形の赤い洋館。時計塔つき）へズームイン。屋根や窓から紅い霧が噴き出し、湖面へ流れ落ちる。",
+      "camera": "マップ俯瞰から洋館へドリーイン。",
+      "label_callout": {"target": "紅魔館", "text": "発生源"},
+      "se": ["whoosh", "low_hiss"],
+      "mobs": [
+        {"slot": "M01", "where": "洋館の門の前に立つ人影", "pose": "直立", "replace_candidates": ["門番"]},
+        {"slot": "M02", "where": "洋館の高い窓に映る人影", "pose": "窓辺に立つ", "replace_candidates": ["メイド", "館の主（日傘）"]}
+      ]
+    },
+    {
+      "id": "S04_1h_card",
+      "block": "エスカレート",
+      "start_s": 8.5,
+      "duration_s": 1.0,
+      "timecard": "1時間後",
+      "telop": [],
+      "visual": "暗転→白い太字のタイムカード。背景に霧のノイズが流れる。",
+      "se": ["tick_impact"],
+      "mobs": []
+    },
+    {
+      "id": "S05_1h_sun",
+      "block": "エスカレート",
+      "start_s": 9.5,
+      "duration_s": 4.0,
+      "telop": ["[日射量]が急降下"],
+      "telop_style": "caption",
+      "big_number": {"value": "−62%", "label": "地表の日射量", "color": "warn"},
+      "visual": "前半：空を見上げるカット。太陽が紅い霧に隠れ、くすんだ赤い円盤になる。後半：画面下半分に日射量の折れ線グラフ（W/m²）がガクッと落ちる。",
+      "camera": "地上から空へティルトアップ。",
+      "hud": {"type": "line_chart", "metric": "日射量 (W/m²)", "from": 820, "to": 312},
+      "se": ["graph_drop", "ui_beep"],
+      "mobs": [
+        {"slot": "M03", "where": "田んぼのあぜ道で空を見上げる人影", "pose": "手をかざして見上げる", "replace_candidates": ["人里の住人"]}
+      ]
+    },
+    {
+      "id": "S06_6h_card",
+      "block": "エスカレート",
+      "start_s": 13.5,
+      "duration_s": 1.0,
+      "timecard": "6時間後",
+      "telop": [],
+      "visual": "タイムカード。",
+      "se": ["tick_impact"],
+      "mobs": []
+    },
+    {
+      "id": "S07_6h_village",
+      "block": "エスカレート",
+      "start_s": 14.5,
+      "duration_s": 5.5,
+      "telop": ["昼の12時なのに", "人里では[灯り]がともる"],
+      "telop_style": "caption",
+      "big_number": {"value": "−5.3℃", "label": "気温（正午）", "color": "cold"},
+      "visual": "紅く薄暗い人里の通り（ローポリの瓦屋根の家並み）。軒先の提灯が一つずつ点灯していく。画面端に温度計が下がるHUD。",
+      "camera": "通りを低い位置からゆっくり前進。",
+      "hud": {"type": "clock_and_thermo", "clock": "12:00", "temp_from": 28.4, "temp_to": 23.1},
+      "se": ["lantern_click x4", "wind_low"],
+      "mobs": [
+        {"slot": "M04", "where": "通りを歩く人影2〜3人", "pose": "歩き", "replace_candidates": ["人里の住人"]},
+        {"slot": "M05", "where": "建物の戸口に立つ人影", "pose": "空を見上げる", "replace_candidates": ["寺子屋の先生"]}
+      ]
+    },
+    {
+      "id": "S08_1d_card",
+      "block": "エスカレート",
+      "start_s": 20.0,
+      "duration_s": 1.0,
+      "timecard": "1日後",
+      "telop": [],
+      "visual": "タイムカード。",
+      "se": ["tick_impact"],
+      "mobs": []
+    },
+    {
+      "id": "S09_1d_crops",
+      "block": "エスカレート",
+      "start_s": 21.0,
+      "duration_s": 5.5,
+      "telop": ["作物は[光合成]ができず", "{成長が止まる}"],
+      "telop_style": "caption",
+      "footnote": "※紅い光は光合成に使えるが、そもそも光の量が足りない",
+      "big_number": {"value": "12%", "label": "光合成効率", "color": "warn"},
+      "visual": "稲の断面図カット（Zack D風）：葉が切断面を見せながら拡大→葉緑体のアップ。上から降る光の矢印が紅い霧の粒子に遮られて途中で消える。葉緑体の発光が弱まる。",
+      "camera": "稲穂からマクロへ一気にズーム→断面図の前でゆっくり横移動。",
+      "se": ["zoom_whoosh", "cell_hum", "ui_beep"],
+      "mobs": []
+    },
+    {
+      "id": "S10_3d_card",
+      "block": "エスカレート",
+      "start_s": 26.5,
+      "duration_s": 1.0,
+      "timecard": "3日後",
+      "telop": [],
+      "visual": "タイムカード。",
+      "se": ["tick_impact"],
+      "mobs": []
+    },
+    {
+      "id": "S11_3d_lake",
+      "block": "エスカレート",
+      "start_s": 27.5,
+      "duration_s": 5.5,
+      "telop": ["冷えた湖の上で霧が[滞留]", "{もう抜け出せない}"],
+      "telop_style": "caption",
+      "big_number": {"value": "−4℃", "label": "湖面水温", "color": "cold"},
+      "visual": "湖の断面図：水面の上に紅い霧の層、その上に暖かい空気のフタ（逆転層）を矢印と色分けで図解。霧の粒子が上に抜けられず跳ね返される。",
+      "camera": "湖面すれすれから引いて断面図へ。",
+      "hud": {"type": "inversion_diagram", "layers": ["暖かい空気", "紅い霧", "冷えた湖面"]},
+      "se": ["water_low", "wind_low", "ui_beep"],
+      "mobs": [
+        {"slot": "M06", "where": "湖の上を漂う小さな人影（羽つき）", "pose": "浮遊", "replace_candidates": ["湖の妖精"]}
+      ]
+    },
+    {
+      "id": "S12_1w_card",
+      "block": "エスカレート",
+      "start_s": 33.0,
+      "duration_s": 1.0,
+      "timecard": "1週間後",
+      "telop": [],
+      "visual": "タイムカード（ここだけ少し長めの溜め、文字が紅く滲む）。",
+      "se": ["tick_impact_heavy"],
+      "mobs": []
+    },
+    {
+      "id": "S13_1w_sky",
+      "block": "エスカレート",
+      "start_s": 34.0,
+      "duration_s": 5.0,
+      "telop": ["空は紅いまま", "[時計]だけが進んでいく"],
+      "telop_style": "caption",
+      "big_number": {"value": "0.0 h", "label": "日照時間", "color": "warn"},
+      "visual": "マップ全体が真紅に沈んだ俯瞰。手前に大きな時計（HUD）の針が高速で回り、日付カウンタが Day1→Day7 と進む。昼夜の切り替わりがあるはずなのに空の色が変わらない。",
+      "camera": "ゆっくり上昇しながら引き。",
+      "hud": {"type": "timelapse_clock", "day_from": 1, "day_to": 7},
+      "se": ["clock_tick_fast", "drone_swell"],
+      "mobs": []
+    },
+    {
+      "id": "S14_twist",
+      "block": "転調",
+      "start_s": 39.0,
+      "duration_s": 3.5,
+      "telop": ["しかし、このシミュレーションには", "[一つだけ]変数が欠けていた"],
+      "telop_style": "caption_slow",
+      "visual": "BGMが一瞬止まる。真っ暗に近い紅のマップに、計算中のHUD（『予測結果：幻想郷は』まで表示されて止まる）。",
+      "camera": "静止に近い微速ドリー。",
+      "se": ["bgm_cut", "ui_error_soft"],
+      "mobs": []
+    },
+    {
+      "id": "S15_shrine",
+      "block": "転調",
+      "start_s": 42.5,
+      "duration_s": 5.5,
+      "telop": ["山の上の[神社]に", "灯りがともった"],
+      "telop_style": "caption",
+      "visual": "紅い霧の中、山上の神社（オリジナル造形の鳥居と拝殿）に一つだけ暖色の明かりが灯る。鈴の音。続いて二つのシルエットが霧を突き抜けて上昇：大きなリボン・袖の巫女のシルエット、とんがり帽子と箒の魔法使いのシルエット。それぞれに『未知の変数』のHUDタグが付く。",
+      "camera": "神社へドリーイン→シルエット上昇に合わせてティルトアップ。",
+      "hud_tags": [
+        {"target": "巫女シルエット", "text": "未知の変数 #1：博麗の巫女"},
+        {"target": "魔法使いシルエット", "text": "未知の変数 #2：魔法使い"}
+      ],
+      "se": ["bell", "whoosh_up x2", "drone_rise"],
+      "mobs": []
+    },
+    {
+      "id": "S16_transition",
+      "block": "つなぎ目",
+      "start_s": 48.0,
+      "duration_s": 2.0,
+      "telop": [],
+      "visual": "つなぎ目演出（docs/storyboard.md の案から選択）。最終フレームと末尾2秒は out/handoff/ に別途書き出す。",
+      "se": ["transition_se"],
+      "mobs": []
+    },
+    {
+      "id": "P01_handmade_placeholder",
+      "block": "人力パート",
+      "start_s": 50.0,
+      "duration_s": 15.0,
+      "telop": ["ここに人力パート"],
+      "visual": "黒画面に白文字のプレースホルダー。public/handmade/ad.mp4 があればそれに差し替え。",
+      "se": [],
+      "mobs": []
+    }
+  ],
+  "se_catalog": {
+    "riser_short": "1.5秒のノイズ＋ピッチ上昇",
+    "impact_boom": "低音のドーン（サブベース＋ノイズの減衰）",
+    "ui_pop": "短いポップ音（HUD要素の出現）",
+    "ui_beep": "サイン波のピッ",
+    "whoosh": "フィルタ付きノイズのスイープ",
+    "low_hiss": "霧の噴出音（低域ノイズ）",
+    "tick_impact": "タイムカード用の『カチッ＋ドン』",
+    "tick_impact_heavy": "同・重め",
+    "graph_drop": "下降するサイン波スイープ",
+    "lantern_click": "小さなクリック＋ほのかなリング",
+    "wind_low": "ウィンドノイズ（ループ）",
+    "zoom_whoosh": "高速ズーム用スイープ",
+    "cell_hum": "細胞内のミクロなハム音",
+    "water_low": "水中っぽいこもったノイズ",
+    "clock_tick_fast": "加速する時計の針の音",
+    "drone_swell": "BGMドローンの膨張",
+    "bgm_cut": "BGMを即ミュート（SEではなくミックス指示）",
+    "ui_error_soft": "やわらかいエラー音",
+    "bell": "鈴の音（加算合成、原作SEとは無関係のオリジナル）",
+    "whoosh_up": "上昇する風切り音",
+    "drone_rise": "ドローンの上昇",
+    "transition_se": "つなぎ目用SE（案により内容が変わる。handoff に単体書き出し）"
+  }
+}
