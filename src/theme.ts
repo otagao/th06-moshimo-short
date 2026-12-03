@@ -1,16 +1,28 @@
-import {loadFont as loadDela} from '@remotion/google-fonts/DelaGothicOne';
-import {loadFont as loadNoto} from '@remotion/google-fonts/NotoSansJP';
-import {loadFont as loadMono} from '@remotion/google-fonts/ShareTechMono';
+import {cancelRender, continueRender, delayRender, staticFile} from 'remotion';
 
-const dela = loadDela('normal', {weights: ['400']});
-const noto = loadNoto('normal', {weights: ['500', '700', '900']});
-const mono = loadMono('normal', {weights: ['400']});
+// フォントはネットワークに頼らない（Google Fonts の取得はレンダリング中にときどき失敗するため）
+// - 見出し数字・タイムカード: Dela Gothic One（public/fonts, SIL OFL）
+// - HUD の英数字: Share Tech Mono（public/fonts, SIL OFL）
+// - テロップ本文: Noto Sans CJK JP（apt の fonts-noto-cjk / -extra。Black=900 を使う）
+const loadLocal = (family: string, file: string) => {
+  if (typeof document === 'undefined') return;
+  const handle = delayRender(`font: ${family}`);
+  const face = new FontFace(family, `url(${staticFile(file)})`);
+  face
+    .load()
+    .then((f) => {
+      document.fonts.add(f);
+      continueRender(handle);
+    })
+    .catch((err) => cancelRender(err));
+};
+loadLocal('Dela Gothic One Local', 'fonts/DelaGothicOne-Regular.ttf');
+loadLocal('Share Tech Mono Local', 'fonts/ShareTechMono-Regular.ttf');
 
-// フォント読み込み失敗時もローカルの Noto CJK で豆腐にならないようにフォールバックを並べる
 export const FONT = {
-  display: `${dela.fontFamily}, "Noto Sans CJK JP", sans-serif`,
-  body: `${noto.fontFamily}, "Noto Sans CJK JP", sans-serif`,
-  mono: `${mono.fontFamily}, "Noto Sans Mono CJK JP", monospace`,
+  display: '"Dela Gothic One Local", "Noto Sans CJK JP", sans-serif',
+  body: '"Noto Sans CJK JP", "Noto Sans JP", sans-serif',
+  mono: '"Share Tech Mono Local", "Noto Sans Mono CJK JP", monospace',
 };
 
 export const COLOR = {

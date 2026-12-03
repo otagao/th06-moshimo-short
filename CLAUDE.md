@@ -35,9 +35,10 @@ out/                      … 成果物（ai_part.mp4, full_preview.mp4, handoff
 - **音声は先に生成**: `python3 scripts/gen_audio.py`（`public/audio/` は生成物なので git 管理外。`out/stems/` と `out/handoff/transition_se.wav` も同時に更新される）。SEのタイミングは `src/data/audio_cues.json` が唯一の正。ミックスは −14 LUFS / −1.5 dBTP 以下に自動調整。
 - GPUなし。**必ず `--gl=swangle`**（remotion.config.ts でも設定済み）。ブラウザは `--browser-executable=$CHROME_PATH`。
 - `@react-three/postprocessing` は ThreeCanvas と組み合わせると透明フレームになるため**使わない**。ビネット・グレイン・グロー等は DOM/CSS オーバーレイで表現する。
-- フォント：テロップは Noto Sans JP Black＋黒フチ。Dela Gothic One は漢字がフチでつぶれるので**数字とタイムカード専用**。
+- フォント：**ネットワークから読まない**（Google Fonts はレンダリング中にときどき取得失敗する）。テロップは apt の Noto Sans CJK JP Black＋黒フチ、数字・タイムカードは `public/fonts/DelaGothicOne-Regular.ttf`（漢字はフチでつぶれるので数字専用）、HUD は `public/fonts/ShareTechMono-Regular.ttf`。
+- **並列数は1**（remotion.config.ts）。1つのブラウザ内でタブ並列にすると swangle で「下半分が上半分の複製」になる崩れコマが出る。速度は `scripts/render.sh` が別プロセスを `JOBS`（既定2）個並べて稼ぐ。レンダリング後は `scripts/find_glitches.py` が自動で崩れコマを検査する。
 - 霧は `fogExp2`・半透明の板・ノイズテクスチャ等の軽い手法で。ボリュームレンダリング禁止。
-- 速度目安：重めの3Dシーンで約 0.5 秒/フレーム（解像度・並列数でほぼ変わらない）。
+- 速度目安：約 0.5 秒/フレーム（解像度でほぼ変わらない）。JOBS=2 で全体65秒（1950f）が約6分。
 - フォアグラウンドは約10分で切れるので、長いレンダリングは**バックグラウンド実行＋ `--frames=開始-終了` で分割**し、ffmpeg で連結する。
 - ブラウザは remotion.config.ts で `$CHROME_PATH` を既定にしている（remotion.media からのダウンロードはネットワーク的に不可）。
 - 静止画確認: `scripts/still.sh <CompId> <frame> [out.png]`。まとめて出すときは `npx remotion bundle src/index.ts --out-dir=build` のあと `scripts/stills.sh "S02-map:80" "S05-1h-sun:100" ...`（出力は out/tmp/）
