@@ -10,7 +10,7 @@ apt-get install -y -qq ffmpeg sox fonts-noto-cjk fonts-noto-cjk-extra
 fc-cache -f >/dev/null
 
 # Python: BGM・効果音の合成用
-pip install -q numpy scipy pillow
+pip install -q numpy scipy pillow pyloudnorm
 
 # Node 依存（Remotion 等）
 if [ -d th06-moshimo-short ]; then

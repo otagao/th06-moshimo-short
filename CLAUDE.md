@@ -35,11 +35,15 @@ out/                      … 成果物（ai_part.mp4, full_preview.mp4, handoff
 - **音声は先に生成**: `python3 scripts/gen_audio.py`（`public/audio/` は生成物なので git 管理外。`out/stems/` と `out/handoff/transition_se.wav` も同時に更新される）。SEのタイミングは `src/data/audio_cues.json` が唯一の正。ミックスは −14 LUFS / −1.5 dBTP 以下に自動調整。
 - GPUなし。**必ず `--gl=swangle`**（remotion.config.ts でも設定済み）。ブラウザは `--browser-executable=$CHROME_PATH`。
 - `@react-three/postprocessing` は ThreeCanvas と組み合わせると透明フレームになるため**使わない**。ビネット・グレイン・グロー等は DOM/CSS オーバーレイで表現する。
+- フォント：テロップは Noto Sans JP Black＋黒フチ。Dela Gothic One は漢字がフチでつぶれるので**数字とタイムカード専用**。
 - 霧は `fogExp2`・半透明の板・ノイズテクスチャ等の軽い手法で。ボリュームレンダリング禁止。
 - 速度目安：重めの3Dシーンで約 0.5 秒/フレーム（解像度・並列数でほぼ変わらない）。
 - フォアグラウンドは約10分で切れるので、長いレンダリングは**バックグラウンド実行＋ `--frames=開始-終了` で分割**し、ffmpeg で連結する。
-- 静止画確認: `npx remotion still src/index.ts <CompId> out/tmp/x.png --frame=N --gl=swangle --browser-executable=$CHROME_PATH`
-- 動画: `npx remotion render src/index.ts <CompId> out/xxx.mp4 --gl=swangle --browser-executable=$CHROME_PATH`
+- ブラウザは remotion.config.ts で `$CHROME_PATH` を既定にしている（remotion.media からのダウンロードはネットワーク的に不可）。
+- 静止画確認: `scripts/still.sh <CompId> <frame> [out.png]`。まとめて出すときは `npx remotion bundle src/index.ts --out-dir=build` のあと `scripts/stills.sh "S02-map:80" "S05-1h-sun:100" ...`（出力は out/tmp/）
+- 動画（分割レンダリング→連結→音声合成）: `scripts/render.sh <CompId> <out.mp4> [scale] [chunk]`。例 `scripts/render.sh AIPart out/ai_part.mp4 1`
+- Composition: `AIPart`（AI検証パート50秒）／`FullPreview`（＋人力パートのプレースホルダー15秒）／`Final`（＋ public/handmade/ad.mp4。なければ1秒の案内画面）／シーン単体 `S01-hook` 〜 `S16-transition`
+- その他: `python3 scripts/make_srt.py`（字幕）、`python3 scripts/contact_sheet.py <mp4>`（コンタクトシート）、`scripts/handoff.sh out/ai_part.mp4`（引き渡し素材）
 - 最終書き出し：H.264 / yuv420p / AAC、ラウドネス −14 LUFS 前後。mp4 は合計 50MB 程度に収める（GitHub 100MB/ファイル制限）。
 
 ## 4. つなぎ目（決定：案3 画面引き型）
