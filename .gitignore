@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+build/
+*.log
+# 下書き・中間レンダリング（成果物は out/ 直下と out/handoff, out/stems のみコミット）
+out/tmp/
+out/parts/
+.DS_Store

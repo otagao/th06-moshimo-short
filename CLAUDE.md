@@ -1,0 +1,52 @@
+# th06-moshimo-short — プロジェクトルール
+
+縦型ショート（1080×1920・30fps）「もしも幻想郷が紅い霧に覆われ、日光が遮られたら？」の **AI検証パート** を Remotion でコード制作するリポジトリ。
+東方Project『東方紅魔郷』紅霧異変の **二次創作（ファンによるパロディ）**。最後の人力パート（『東方紅魔郷：New Classic』勝手宣伝）は人間が別途作る。
+
+## 1. 絶対に守る制約
+- **原作ゲーム素材（画像・BGM・効果音・ロゴ・公式キービジュアル等）をリポジトリに入れない・使わない。** スクショ・プレイ動画以外のゲーム素材は二次創作ガイドラインで使用不可。
+- 原作エンディングに触れる内容は入れない。
+- 原作BGMのメロディを耳コピして使わない。BGMはオリジナルの不穏なアンビエント（コード生成）。
+- キャラクターは**シルエット等の自作表現のみ**。公式絵のトレース不可。
+- 確実な前提として使ってよい設定は以下のみ：
+  - ある夏、紅魔館から紅い霧が発生し、幻想郷を覆って日光を遮った
+  - 霧を出したのは日光が苦手な吸血鬼側の都合
+  - 博麗の巫女（と魔法使い）が異変を解決しに向かう
+- それ以外（気温・期間・人里の被害など）は「検証動画のもっともらしい捏造」。原作の事実のように断定しない言い回しにするか、`docs/lore_check.md` に「要確認」として載せる。
+- **ナレーション音声は使わない。字幕（テロップ）のみ**で説明する。BGM・SEはコード生成。
+- 「AIっぽさ」は嘲笑ではなく、本気の解説動画として作った結果にじむもの。
+
+## 2. ディレクトリ構成
+```
+src/
+  index.ts / Root.tsx     … Composition 登録
+  scenes/                 … シーンごとの Composition（単体でプレビュー・レンダリング可能に）
+  components/             … テロップ・HUD・グラフ・タイムカード・セーフゾーン表示など
+  data/script.json        … 台本（シーンID・テロップ・画面説明・秒数・SE）
+public/
+  audio/                  … 生成したBGM/SE（scripts/ で生成）
+  handmade/ad.mp4         … 人力パート（人間が置く。あれば Final に自動連結）
+scripts/                  … 音声生成・レンダリング・連結用スクリプト
+docs/                     … storyboard.md / lore_check.md / credits.md / setup.sh
+out/                      … 成果物（ai_part.mp4, full_preview.mp4, handoff/, stems/ …）
+```
+
+## 3. レンダリング手順
+- GPUなし。**必ず `--gl=swangle`**（remotion.config.ts でも設定済み）。ブラウザは `--browser-executable=$CHROME_PATH`。
+- `@react-three/postprocessing` は ThreeCanvas と組み合わせると透明フレームになるため**使わない**。ビネット・グレイン・グロー等は DOM/CSS オーバーレイで表現する。
+- 霧は `fogExp2`・半透明の板・ノイズテクスチャ等の軽い手法で。ボリュームレンダリング禁止。
+- 速度目安：重めの3Dシーンで約 0.5 秒/フレーム（解像度・並列数でほぼ変わらない）。
+- フォアグラウンドは約10分で切れるので、長いレンダリングは**バックグラウンド実行＋ `--frames=開始-終了` で分割**し、ffmpeg で連結する。
+- 静止画確認: `npx remotion still src/index.ts <CompId> out/tmp/x.png --frame=N --gl=swangle --browser-executable=$CHROME_PATH`
+- 動画: `npx remotion render src/index.ts <CompId> out/xxx.mp4 --gl=swangle --browser-executable=$CHROME_PATH`
+- 最終書き出し：H.264 / yuv420p / AAC、ラウドネス −14 LUFS 前後。mp4 は合計 50MB 程度に収める（GitHub 100MB/ファイル制限）。
+
+## 4. レイアウト
+- セーフゾーン（YouTube Shorts 基準）：上 290px・下 670px・左 50px・右 190px を避ける。TikTok 考慮時は左右 120px。
+- 重要な文字・要素はセーフゾーン内。デバッグ用オーバーレイで確認する。
+- 各シーン作成後に代表フレームを still 出力し、目視で崩れ・豆腐・はみ出しを確認してから次へ。
+
+## 5. 進め方
+- フェーズごとに報告し、フェーズ1（台本・絵コンテ）とフェーズ4（仮組み）の後は人間の確認を待つ。
+- 制約に触れそうな判断は勝手に進めず確認する。
+- 作業ブランチ `claude/practical-hypatia-zt0apj` にこまめにコミット＆プッシュ（日本語メッセージ可）。
